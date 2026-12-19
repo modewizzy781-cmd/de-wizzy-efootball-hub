@@ -1,0 +1,1478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Wizzy eFootball Hub</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080e1c;
+  color: white;
+}
+
+header {
+  background: #101b30;
+  padding: 20px 15px;
+  text-align: center;
+  border-bottom: 2px solid #168cff;
+}
+
+.logo {
+  color: #168cff;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 17px 10px;
+  background: #14233b;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #168cff;
+}
+
+.hero {
+  padding: 65px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #10264a, #080e1c);
+}
+
+.hero h1 {
+  font-size: 32px;
+  color: #168cff;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #c4d2e6;
+  line-height: 1.7;
+  max-width: 550px;
+  margin: auto;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 13px 25px;
+  background: #168cff;
+  color: white;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+section {
+  padding: 30px 18px;
+}
+
+.section-title {
+  color: #168cff;
+  margin-bottom: 20px;
+  font-size: 23px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 17px;
+}
+
+.card {
+  background: #14233b;
+  border: 1px solid #243e61;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.card h3 {
+  color: #168cff;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #c4d2e6;
+  line-height: 1.6;
+}
+
+.rating {
+  color: #42c5ff;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #101b30;
+  color: #9aacc5;
+  line-height: 1.8;
+}
+
+@media(max-width: 400px) {
+  .hero h1 {
+    font-size: 26px;
+  }
+  nav {
+    gap: 12px;
+  }
+}
+  
+/* SQUAD SHOWCASE */
+
+.squad-section {
+  padding: 30px 18px;
+}
+
+.squad-form {
+  background: #14233b;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.squad-form input,
+.squad-form select,
+.squad-form button {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 7px;
+  border: 1px solid #345274;
+  font-size: 15px;
+}
+
+.squad-form input,
+.squad-form select {
+  background: #080e1c;
+  color: white;
+}
+
+.squad-form button {
+  background: #168cff;
+  color: white;
+  font-weight: bold;
+  border: none;
+}
+
+.squad-preview {
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  margin-top: 12px;
+  border-radius: 8px;
+}
+
+.squad-card {
+  background: #14233b;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 12px;
+  border: 1px solid #243e61;
+}
+
+.squad-card h3 {
+  color: #168cff;
+  margin-bottom: 10px;
+}
+
+.squad-card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+  
+.players-subtitle {
+  text-align: center;
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.player-card {
+  background: #111c32;
+  border: 1px solid #25466e;
+  border-radius: 14px;
+  overflow: hidden;
+  color: white;
+}
+
+.player-image {
+  height: 150px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(145deg, #1765a5, #07152d);
+}
+
+.player-image.mbappe {
+  background: linear-gradient(145deg, #165a79, #07152d);
+}
+
+.player-image.ronaldo {
+  background: linear-gradient(145deg, #9a681b, #20132d);
+}
+
+.player-image.debruyne {
+  background: linear-gradient(145deg, #7b3434, #07152d);
+}
+
+.overall {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 23px;
+  font-weight: bold;
+  color: #ffd45c;
+}
+
+.position {
+  position: absolute;
+  top: 40px;
+  left: 12px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.player-avatar {
+  font-size: 65px;
+}
+
+.player-info {
+  padding: 12px;
+}
+
+.player-info h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.player-info p {
+  color: #65baff;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.player-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin: 7px 0;
+}
+
+.player-stats strong {
+  color: #ffd45c;
+}
+
+.player-info small {
+  display: block;
+  color: #aaa;
+  font-size: 10px;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 350px) {
+  .player-grid {
+    grid-template-columns: 1fr;
+  }
+}
+  
+.player-search {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 15px 0 20px;
+  border: 1px solid #25466e;
+  border-radius: 10px;
+  background: #111c32;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.player-search:focus {
+  border-color: #35aaff;
+}
+
+.player-search::placeholder {
+  color: #aaa;
+}
+  
+.position-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  padding: 9px 18px;
+  border: 1px solid #2877bd;
+  border-radius: 20px;
+  background: #111c32;
+  color: white;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: #087bd0;
+  border-color: #35aaff;
+}
+
+.details-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  background: #087bd0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.details-btn:active {
+  background: #03528e;
+}
+
+.tactics-intro {
+  text-align: center;
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+.formation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.formation-card {
+  background: #111c32;
+  border: 1px solid #25466e;
+  border-radius: 14px;
+  padding: 16px;
+  color: white;
+}
+
+.formation-number {
+  color: #35aaff;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.formation-card h3 {
+  margin: 12px 0;
+  font-size: 16px;
+}
+
+.tactic-label {
+  display: inline-block;
+  background: #087bd0;
+  padding: 5px 9px;
+  border-radius: 15px;
+  font-size: 11px;
+}
+
+.formation-card p {
+  color: #bbb;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.formation-card ul {
+  padding-left: 18px;
+  color: #ddd;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+@media (max-width: 350px) {
+  .formation-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile responsive design */
+@media screen and (max-width: 768px) {
+  .cards,
+  .player-grid,
+  .formation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 23px;
+  }
+
+  .card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    margin: 5px;
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  body {
+    font-size: 14px;
+  }
+
+  .section-title {
+    font-size: 20px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">DE WIZZY eFOOTBALL HUB</div>
+  <p>Your Game. Your Squad. Your Community.</p>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#tutorials">Tutorials</a>
+  <a href="#players">Players</a>
+  <a href="#tactics">Tactics</a>
+  <a href="#community">Community</a>
+  
+<a href="#academy">Academy</a>
+<a href="#community">Community</a>
+<a href="#contact">Contact</a>
+
+</nav>
+
+<div class="hero">
+  <h1>WELCOME TO DE WIZZY HUB</h1>
+  <p>
+    Discover powerful formations, improve your gameplay,
+    explore player ratings and connect with eFootball
+    lovers around the world.
+  </p>
+  <a href="#tutorials" class="btn">EXPLORE HUB</a>
+</div>
+
+<section id="tutorials">
+  <h2 class="section-title">⚽ Gameplay Academy</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Passing Skills</h3>
+      <p>Learn effective passing techniques and ball control.</p>
+    </div>
+    <div class="card">
+      <h3>Attacking Skills</h3>
+      <p>Improve your finishing, dribbling and attacking movements.</p>
+    </div>
+    <div class="card">
+      <h3>Defending Skills</h3>
+      <p>Learn defensive positioning and how to stop opponents.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="players">
+  <h2 class="section-title">⭐ Featured Players</h2>
+  <p class="players-subtitle">
+    Explore top players and their abilities.
+  </p>
+
+<input
+  type="text"
+  id="playerSearch"
+  placeholder="🔍 Search players..."
+  class="player-search"
+/>
+
+<div class="position-filters">
+  <button class="filter-btn active" data-position="all">All</button>
+  <button class="filter-btn" data-position="CF">CF</button>
+  <button class="filter-btn" data-position="RWF">RWF</button>
+  <button class="filter-btn" data-position="AMF">AMF</button>
+</div>
+
+  <div class="player-grid">
+
+    <div class="player-card">
+      <div class="player-image messi">
+        <span class="overall">105</span>
+        <span class="position">RWF</span>
+        <span class="player-avatar">⚽</span>
+      </div>
+      <div class="player-info">
+        <h3>Lionel Messi</h3>
+        <p>Argentina 🇦🇷</p>
+        <div class="player-stats">
+          <span>Dribbling</span>
+          <strong>99</strong>
+        </div>
+        <div class="player-stats">
+          <span>Finishing</span>
+          <strong>96</strong>
+        </div>
+        <small>Playing Style: Creative Playmaker</small>
+        <button class="details-btn" onclick="showPlayerDetails('Lionel Messi')">
+  View Details
+        </button>
+      </div>
+    </div>
+
+    <div class="player-card">
+      <div class="player-image mbappe">
+        <span class="overall">104</span>
+        <span class="position">CF</span>
+        <span class="player-avatar">⚽</span>
+      </div>
+      <div class="player-info">
+        <h3>Kylian Mbappé</h3>
+        <p>France 🇫🇷</p>
+        <div class="player-stats">
+          <span>Speed</span>
+          <strong>99</strong>
+        </div>
+        <div class="player-stats">
+          <span>Finishing</span>
+          <strong>96</strong>
+        </div>
+        <small>Playing Style: Goal Poacher</small>
+      </div>
+    </div>
+
+    <div class="player-card">
+      <div class="player-image ronaldo">
+        <span class="overall">103</span>
+        <span class="position">CF</span>
+        <span class="player-avatar">⚽</span>
+      </div>
+      <div class="player-info">
+        <h3>Cristiano Ronaldo</h3>
+        <p>Portugal 🇵🇹</p>
+        <div class="player-stats">
+          <span>Finishing</span>
+          <strong>98</strong>
+        </div>
+        <div class="player-stats">
+          <span>Physical</span>
+          <strong>95</strong>
+        </div>
+        <small>Playing Style: Goal Poacher</small>
+      </div>
+    </div>
+
+    <div class="player-card">
+      <div class="player-image debruyne">
+        <span class="overall">102</span>
+        <span class="position">AMF</span>
+        <span class="player-avatar">⚽</span>
+      </div>
+      <div class="player-info">
+        <h3>Kevin De Bruyne</h3>
+        <p>Belgium 🇧🇪</p>
+        <div class="player-stats">
+          <span>Passing</span>
+          <strong>99</strong>
+        </div>
+        <div class="player-stats">
+          <span>Dribbling</span>
+          <strong>92</strong>
+        </div>
+        <small>Playing Style: Creative Playmaker</small>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="academy">
+  <h2 class="section-title">🎓 Gameplay Academy</h2>
+
+  <p class="tactics-intro">
+    Improve your eFootball skills with simple guides and practical tips.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>⚽ Attacking Skills</h3>
+      <p>Learn how to create chances, finish accurately and score more goals.</p>
+    </div>
+
+    <div class="card">
+      <h3>🛡️ Defensive Skills</h3>
+      <p>Understand defending, pressing and how to stop dangerous attacks.</p>
+    </div>
+
+    <div class="card">
+      <h3>🎯 Dribbling & Skills</h3>
+      <p>Improve ball control, player movement and skill moves.</p>
+    </div>
+
+    <div class="card">
+      <h3>🚀 Counter Attacks</h3>
+      <p>Learn how to attack quickly after winning possession.</p>
+    </div>
+
+    <div class="card">
+      <h3>🔄 Passing & Possession</h3>
+      <p>Build attacks with accurate passing and intelligent movement.</p>
+    </div>
+
+    <div class="card">
+      <h3>🧠 Match Intelligence</h3>
+      <p>Improve decision-making and understand different playing styles.</p>
+    </div>
+  </div>
+</section>
+
+<section id="community">
+  <h2 class="section-title">🌍 eFootball Community</h2>
+
+  <p class="tactics-intro">
+    Connect with fellow players, share ideas and grow together.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>👥 Squad Sharing</h3>
+      <p>Showcase your squad and discover teams shared by other players.</p>
+    </div>
+
+    <div class="card">
+      <h3>💬 Player Discussions</h3>
+      <p>Discuss players, formations, tactics and match experiences.</p>
+    </div>
+
+    <div class="card">
+      <h3>🏆 Community Challenges</h3>
+      <p>Take part in friendly challenges and test your eFootball skills.</p>
+    </div>
+
+    <div class="card">
+      <h3>📢 Latest Updates</h3>
+      <p>Stay informed about eFootball updates and community news.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">📩 Contact Us</h2>
+
+  <div class="card contact-card">
+    <h3>Connect With DE WIZZY</h3>
+    <p>
+      Have questions, suggestions or ideas?
+      We'd love to hear from you.
+    </p>
+
+    <a href="mailto:modewizzy781@gmail.com" class="contact-btn">
+      Send Us an Email
+    </a>
+  </div>
+</section>
+
+
+
+<section id="tactics">
+  <h2 class="section-title">🎮 Formations & Tactics</h2>
+
+  <p class="tactics-intro">
+    Master your formations and dominate every match.
+  </p>
+
+  <div class="formation-grid">
+
+    <div class="formation-card">
+      <span class="formation-number">01</span>
+      <h3>4-3-3 Formation</h3>
+      <span class="tactic-label">Attacking Style</span>
+      <p>
+        Use three forwards to stretch the opponent's defence.
+        Create chances through the wings and midfield.
+      </p>
+      <ul>
+        <li>Strong wing attacks</li>
+        <li>Good attacking width</li>
+        <li>Quick passing combinations</li>
+      </ul>
+    </div>
+
+    <div class="formation-card">
+      <span class="formation-number">02</span>
+      <h3>4-2-1-3 Formation</h3>
+      <span class="tactic-label">Quick Counter</span>
+      <p>
+        Use two defensive midfielders and an attacking
+        midfielder to support your three forwards.
+      </p>
+      <ul>
+        <li>Fast counter attacks</li>
+        <li>Midfield protection</li>
+        <li>Dangerous forward movement</li>
+      </ul>
+    </div>
+
+    <div class="formation-card">
+      <span class="formation-number">03</span>
+      <h3>3-2-4-1 Formation</h3>
+      <span class="tactic-label">Possession</span>
+      <p>
+        Build attacks with three defenders, two central
+        midfielders and four advanced players.
+      </p>
+      <ul>
+        <li>Strong midfield presence</li>
+        <li>Multiple attacking options</li>
+        <li>Good passing combinations</li>
+      </ul>
+    </div>
+
+    <div class="formation-card">
+      <span class="formation-number">04</span>
+      <h3>4-4-2 Formation</h3>
+      <span class="tactic-label">Balanced Style</span>
+      <p>
+        Use two strikers and four midfielders to balance
+        attacking opportunities and defensive coverage.
+      </p>
+      <ul>
+        <li>Two-striker partnership</li>
+        <li>Balanced midfield</li>
+        <li>Organised defensive shape</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="community">
+  <h2 class="section-title">🌍 Our Community</h2>
+  <div class="card">
+    <h3>Welcome, eFootball Players!</h3>
+    <p>
+      Share your squad, exchange gameplay ideas,
+      discuss tactics and learn from other players.
+    </p>
+    <a href="mailto:contact@example.com" class="btn">
+      Contact Us
+    </a>
+  </div>
+</section>
+
+<section class="squad-section" id="squads">
+
+  <h2 class="section-title">🏆 Squad Showcase</h2>
+
+  <div class="squad-form">
+    <h3>📸 Upload Squad Screenshot</h3>
+
+    <form id="uploadForm">
+      <input
+        type="text"
+        id="imageSquadName"
+        placeholder="Enter your squad name"
+        required>
+
+      <input
+        type="file"
+        id="squadImage"
+        accept="image/*"
+        required>
+
+      <img
+        id="imagePreview"
+        class="squad-preview"
+        hidden>
+
+      <button type="submit">Submit Screenshot</button>
+    </form>
+  </div>
+
+  <div class="squad-form">
+    <h3>✍️ Enter Squad Manually</h3>
+
+    <form id="manualForm">
+
+      <input
+        type="text"
+        id="manualSquadName"
+        placeholder="Squad name"
+        required>
+
+      <select id="formation" required>
+        <option value="">Choose Formation</option>
+        <option>4-3-3</option>
+        <option>4-2-1-3</option>
+        <option>4-2-2-2</option>
+        <option>3-2-4-1</option>
+        <option>3-4-3</option>
+        <option>4-3-1-2</option>
+      </select>
+
+      <input
+        type="text"
+        id="playerNames"
+        placeholder="Players and ratings (e.g. Messi 105, Mbappe 104)"
+        required>
+
+      <input
+        type="text"
+        id="manager"
+        placeholder="Coach name (optional)">
+
+      <button type="submit">Submit Squad</button>
+
+    </form>
+  </div>
+
+  <h2 class="section-title">🌟 Community Squads</h2>
+
+  <div id="squadResults">
+    <p>No squads submitted yet. Be the first!</p>
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2026 DE WIZZY eFOOTBALL HUB</p>
+  <p>Built for eFootball lovers.</p>
+</footer>
+
+const uploadForm = document.getElementById("uploadForm");
+const manualForm = document.getElementById("manualForm");
+
+const squadImage = document.getElementById("squadImage");
+const imagePreview = document.getElementById("imagePreview");
+const squadResults = document.getElementById("squadResults");
+
+// Preview uploaded screenshot
+squadImage.addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (file) {
+    imagePreview.src = URL.createObjectURL(file);
+    imagePreview.hidden = false;
+  }
+});
+
+async function saveSquadToFirestore(title, details) {
+  const user = auth.currentUser;
+
+  if (!user) {
+    alert("Please log in first.");
+    return false;
+  }
+
+  try {
+    await db.collection("squads").add({
+      title: title,
+      details: details,
+      userId: user.uid,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    return true;
+
+  } catch (error) {
+    console.error("Firestore error:", error);
+    alert("Unable to save squad: " + error.message);
+    return false;
+  }
+}
+
+// Display a new squad
+function addSquad(title, details, image = null) {
+  const card = document.createElement("div");
+  card.className = "squad-card";
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const description = document.createElement("p");
+  description.textContent = details;
+
+  card.appendChild(heading);
+  card.appendChild(description);
+
+  if (image) {
+    const picture = document.createElement("img");
+    picture.src = image;
+    picture.alt = "Uploaded squad screenshot";
+    card.appendChild(picture);
+  }
+
+  if (squadResults.querySelector("p")) {
+    squadResults.innerHTML = "";
+  }
+
+  squadResults.prepend(card);
+}
+
+
+// Improved screenshot submission
+
+uploadForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("imageSquadName").value.trim();
+  const file = squadImage.files[0];
+
+  if (!name || !file) {
+    alert("Please enter a squad name and select an image.");
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select a valid image.");
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Image is too large. Please choose an image below 5 MB.");
+    return;
+  }
+
+  const imageURL = URL.createObjectURL(file);
+
+  const image = new Image();
+
+  image.onload = function() {
+    addSquad(
+      name,
+      "Squad submitted using screenshot.",
+      imageURL
+    );
+
+    uploadForm.reset();
+    imagePreview.hidden = true;
+
+    alert("Success! Your squad has been submitted.");
+  };
+
+  image.onerror = function() {
+    URL.revokeObjectURL(imageURL);
+    alert("Unable to load this image. Please try another screenshot.");
+  };
+
+  image.src = imageURL;
+});
+// Manual squad submission
+manualForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("manualSquadName").value;
+  const formation = document.getElementById("formation").value;
+  const players = document.getElementById("playerNames").value;
+  const manager = document.getElementById("manager").value;
+
+  const details =
+    "Formation: " + formation +
+    " | Players: " + players +
+    " | Coach: " + (manager || "Not provided");
+
+  addSquad(name, details);
+
+  manualForm.reset();
+
+  alert("Your squad has been added!");
+});
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+function showPlayerDetails(playerName) {
+  const playerData = {
+    "Lionel Messi": {
+      rating: 105,
+      position: "RWF",
+      country: "Argentina 🇦🇷",
+      style: "Creative Playmaker",
+      abilities: "Dribbling, Finishing, Passing"
+    }
+  };
+
+  const player = playerData[playerName];
+
+  if (!player) {
+    alert("Player details not available yet.");
+    return;
+  }
+
+  alert(
+    "PLAYER: " + playerName +
+    "\nRating: " + player.rating +
+    "\nPosition: " + player.position +
+    "\nCountry: " + player.country +
+    "\nPlaying Style: " + player.style +
+    "\nAbilities: " + player.abilities
+  );
+}
+
+  // Connect website elements
+  const uploadForm = document.getElementById("uploadForm");
+  const manualForm = document.getElementById("manualForm");
+
+  const squadImage = document.getElementById("squadImage");
+  const imagePreview = document.getElementById("imagePreview");
+  const squadResults = document.getElementById("squadResults");
+
+  // Check whether all elements exist
+  if (!uploadForm || !manualForm || !squadResults) {
+    alert("Error: Squad HTML elements are missing!");
+    return;
+  }
+
+  // Screenshot preview
+  squadImage.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (file) {
+      imagePreview.src = URL.createObjectURL(file);
+      imagePreview.hidden = false;
+    }
+  });
+
+  // Display submitted squad
+  function addSquad(name, details, imageURL = null) {
+
+    const card = document.createElement("div");
+    card.className = "squad-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = name;
+
+    const description = document.createElement("p");
+    description.textContent = details;
+
+    card.appendChild(heading);
+    card.appendChild(description);
+
+    if (imageURL) {
+      const image = document.createElement("img");
+      image.src = imageURL;
+      image.alt = "Squad screenshot";
+      card.appendChild(image);
+    }
+
+    squadResults.innerHTML = "";
+    squadResults.prepend(card);
+  }
+
+  // Screenshot submission
+  uploadForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("imageSquadName").value.trim();
+    const file = squadImage.files[0];
+
+    if (!name || !file) {
+      alert("Enter squad name and select screenshot.");
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select a valid image.");
+      return;
+    }
+
+    const imageURL = URL.createObjectURL(file);
+
+    addSquad(
+      name,
+      "Submitted through screenshot.",
+      imageURL
+    );
+
+    uploadForm.reset();
+    imagePreview.hidden = true;
+
+    alert("Squad submitted successfully!");
+  });
+
+  // Manual submission
+  manualForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("manualSquadName").value.trim();
+    const formation = document.getElementById("formation").value;
+    const players = document.getElementById("playerNames").value.trim();
+    const manager = document.getElementById("manager").value.trim();
+
+    if (!name || !formation || !players) {
+      alert("Please complete all required fields.");
+      return;
+    }
+
+    const details =
+      "Formation: " + formation +
+      " | Players: " + players +
+      " | Coach: " + (manager || "Not provided");
+
+    addSquad(name, details);
+
+    manualForm.reset();
+
+    alert("Manual squad submitted successfully!");
+
+  });
+
+  console.log("De Wizzy Squad Showcase is ready!");
+
+});
+  
+const playerSearch = document.getElementById("playerSearch");
+
+playerSearch.addEventListener("input", function() {
+  const searchText = this.value.toLowerCase();
+  const playerCards = document.querySelectorAll(".player-card");
+
+  playerCards.forEach(function(card) {
+    const playerName = card.querySelector("h3").textContent.toLowerCase();
+
+    card.style.display = playerName.includes(searchText)
+      ? ""
+      : "none";
+  });
+});
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const allPlayerCards = document.querySelectorAll(".player-card");
+
+let selectedPosition = "all";
+
+function filterPlayers() {
+  const searchText = playerSearch.value.toLowerCase();
+
+  allPlayerCards.forEach(function(card) {
+    const name = card.querySelector("h3").textContent.toLowerCase();
+    const position = card.querySelector(".position").textContent.trim();
+
+    const matchesName = name.includes(searchText);
+    const matchesPosition =
+      selectedPosition === "all" || position === selectedPosition;
+
+    card.style.display =
+      matchesName && matchesPosition ? "" : "none";
+  });
+}
+
+filterButtons.forEach(function(button) {
+  button.addEventListener("click", function() {
+    selectedPosition = this.dataset.position;
+
+    filterButtons.forEach(function(btn) {
+      btn.classList.remove("active");
+    });
+
+    this.classList.add("active");
+    filterPlayers();
+  });
+});
+
+playerSearch.addEventListener("input", filterPlayers);
+
+</script>
+  
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyC_FFqeyiG4wPLFeV8DsTzG1eMG6tkENTo",
+  authDomain: "de-wizzy-efootball-hub.firebaseapp.com",
+  projectId: "de-wizzy-efootball-hub",
+  storageBucket: "de-wizzy-efootball-hub.firebasestorage.app",
+  messagingSenderId: "651692966302",
+  appId: "1:651692966302:web:f3d5cb80a3716e8b86168f"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+
+// Initialize Authentication
+const auth = firebase.auth();
+const db = firebase.firestore();
+console.log("Firebase connected successfully!");
+</script>
+
+<style>
+.auth-section {
+  background: #101b30;
+  color: white;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 15px;
+}
+.auth-section input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: 1px solid #416080;
+}
+.auth-section button {
+  padding: 12px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  background: #1685ff;
+  color: white;
+  font-weight: bold;
+}
+#authMessage {
+  color: #66d9ff;
+  overflow-wrap: anywhere;
+}
+</style>
+
+<section class="auth-section" id="authSection">
+  <h2>⚽ De Wizzy Member Account</h2>
+  <p id="userStatus">Not logged in</p>
+
+  <input
+    type="email"
+    id="authEmail"
+    placeholder="Enter your email"
+  >
+
+  <input
+    type="password"
+    id="authPassword"
+    placeholder="Enter password (at least 6 characters)"
+  >
+
+  <button type="button" id="registerBtn">
+    Create Account
+  </button>
+
+  <button type="button" id="loginBtn">
+    Login
+  </button>
+
+  <button type="button" id="logoutBtn" hidden>
+    Logout
+  </button>
+
+  <p id="authMessage"></p>
+</section>
+
+<script>
+const emailInput = document.getElementById("authEmail");
+const passwordInput = document.getElementById("authPassword");
+const authMessage = document.getElementById("authMessage");
+const userStatus = document.getElementById("userStatus");
+const logoutBtn = document.getElementById("logoutBtn");
+
+document.getElementById("registerBtn").onclick = async function () {
+  try {
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+      authMessage.textContent = "Enter your email and password.";
+      return;
+    }
+
+    await auth.createUserWithEmailAndPassword(email, password);
+
+    authMessage.textContent = "Account created successfully!";
+  } catch (error) {
+    authMessage.textContent = error.message;
+  }
+};
+
+document.getElementById("loginBtn").onclick = async function () {
+  try {
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+      authMessage.textContent = "Enter your email and password.";
+      return;
+    }
+
+    await auth.signInWithEmailAndPassword(email, password);
+
+    authMessage.textContent = "Login successful!";
+  } catch (error) {
+    authMessage.textContent = error.message;
+  }
+};
+
+logoutBtn.onclick = async function () {
+  try {
+    await auth.signOut();
+    authMessage.textContent = "You have logged out.";
+  } catch (error) {
+    authMessage.textContent = error.message;
+  }
+};
+
+auth.onAuthStateChanged(function (user) {
+  if (user) {
+    userStatus.textContent = "Logged in as: " + user.email;
+    logoutBtn.hidden = false;
+  } else {
+    userStatus.textContent = "Not logged in";
+    logoutBtn.hidden = true;
+  }
+});
+</script>
+
+<script>
+// Protect squad submission forms
+document.addEventListener("submit", function(event) {
+  const form = event.target;
+
+  const submitButton = form.querySelector(
+    'button[type="submit"], input[type="submit"]'
+  );
+
+  const buttonText = submitButton
+    ? (submitButton.textContent || submitButton.value || "").toLowerCase()
+    : "";
+
+  const isManualSquadForm =
+    buttonText.includes("submit squad") ||
+    form.querySelector("#playerNames");
+
+  const isScreenshotForm =
+    form.querySelector('input[type="file"]');
+
+  if (isManualSquadForm || isScreenshotForm) {
+    if (!auth.currentUser) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      alert("Please create an account or login before submitting a squad.");
+
+      document.getElementById("authSection").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+  }
+}, true);
+</script>
+
+<button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+  ⬆ Back to Top
+</button>
+
+<style>
+#backToTop {
+  display: block;
+  margin: 30px auto;
+  padding: 12px 22px;
+  background: #087cff;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 15px;
+  cursor: pointer;
+}
+</style>
+
+<footer class="site-footer">
+  <h2>DE WIZZY eFOOTBALL HUB</h2>
+
+  <p>Your ultimate destination for eFootball knowledge and community.</p>
+
+  <div class="footer-links">
+    <a href="#players">Players</a>
+    <a href="#tactics">Tactics</a>
+    <a href="#academy">Academy</a>
+    <a href="#community">Community</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <p class="copyright">
+    &copy; 2026 DE WIZZY eFOOTBALL HUB. All rights reserved.
+  </p>
+</footer>
+
+<style>
+.site-footer {
+  background: #071426;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 40px;
+}
+
+.site-footer h2 {
+  color: #168cff;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #168cff;
+}
+
+.copyright {
+  font-size: 13px;
+  color: #aaa;
+}
+</style>
+
+</body>
+</html>
+
